@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AxManager Plugin - Kho Module Đã Kiểm Tra</title>
+    <meta name="description" content="Kho lưu trữ module AxManager đã xác minh, an toàn và đã kiểm tra. Tải ngay các bản tối ưu hiệu năng, cảm ứng, mạng, pin cho Android – không cần Root, tương thích mọi thiết bị.">
+    <meta name="keywords" content="AxManager Plugin, module AxManager, tối ưu Android, mod game, không cần Root, Ben Universal, VOID RAM, VOID TOUCH OPTIMIZER">
+    <meta name="author" content="trhieuhoc-afk">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        :root {
+            --bg-main: #0f1115;
+            --bg-card: #1a1d23;
+            --bg-hover: #252931;
+            --text-primary: #f0f4f8;
+            --text-secondary: #9ca3af;
+            --accent: #3b82f6;
+            --accent-soft: rgba(59, 130, 246, 0.15);
+            --success: #10b981;
+            --radius: 14px;
+            --shadow: 0 8px 24px rgba(0,0,0,0.35);
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==== TIÊU ĐỀ ==== */
+        .header {
+            padding: 56px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid #272b33;
+            background: linear-gradient(180deg, rgba(59,130,246,0.08) 0%, transparent 100%);
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* ==== THANH TÌM KIẾM & LỌC ==== */
+        .toolbar {
+            margin: 32px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            background: var(--bg-card);
+            border: 1px solid #2d323b;
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px solid #2d323b;
+            border-radius: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* ==== LƯỚI MODULE ==== */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .module-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 26px;
+            border: 1px solid #272b33;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            background: var(--bg-hover);
+            border-color: var(--accent);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .module-logo {
+            width: 62px;
+            height: 62px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .module-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .module-author {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .module-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .version-tag {
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .download-btn {
+            padding: 8px 18px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn:hover {
+            background: #2563eb;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        /* ==== CHÂN TRANG ==== */
+        .footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #272b33;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+        }
+
+        /* ==== TRẢ LẠI DI ĐỘNG ==== */
+        @media (max-width: 640px) {
+            .header h1 { font-size: 1.9rem; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .modules-grid { grid-template-columns: 1fr; }
+            .filter-group { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TIÊU ĐỀ -->
+<header class="header">
+    <div class="container">
+        <h1>📦 AxManager Plugin</h1>
+        <p>Kho module đã xác minh, an toàn và được kiểm tra kỹ lưỡng. Nâng cấp hiệu năng, chơi game mượt hơn, tối ưu pin & mạng cho mọi thiết bị Android — tương thích AxManager, không cần Root phức tạp.</p>
+        <div class="stats">✅ 166 Module đã kiểm tra</div>
+    </div>
+</header>
+
+<!-- THANH CÔNG CỤ -->
+<section class="container">
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm module theo tên, tác giả...">
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="performance">Hiệu năng</button>
+            <button class="filter-btn" data-filter="touch">Cảm ứng</button>
+            <button class="filter-btn" data-filter="system">Hệ thống</button>
+            <button class="filter-btn" data-filter="game">Game/FPS</button>
+        </div>
+    </div>
+
+    <!-- DANH SÁCH MODULE -->
+    <div class="modules-grid" id="modulesGrid"></div>
+</section>
+
+<!-- CHÂN TRANG -->
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 Plugin AxManager | Phát triển bởi <strong>trhieuhoc-afk</strong></p>
+        <p>Tất cả module đều đã kiểm tra, sử dụng hoàn toàn miễn phí — hãy đọc kỹ hướng dẫn trước khi áp dụng!</p>
+    </div>
+</footer>
+
+<script>
+// DANH SÁCH MODULE CHI TIẾT
+const modulesData = [
+    {
+        name: "VOID RAM",
+        author: "@VOID_ADB",
+        version: "v5.4.1",
+        category: "performance",
+        desc: "Tối ưu quản lý bộ nhớ đệm, giải phóng RAM tự động, giảm giật lag đa nhiệm."
+    },
+    {
+        name: "VOID GOOGLE",
+        author: "@VOID_ADB",
+        version: "v4.0.0",
+        category: "system",
+        desc: "Tinh chỉnh dịch vụ Google, giảm tiêu thụ nền mà không mất tính năng."
+    },
+    {
+        name: "Ben Universal",
+        author: "@trhieuhoc",
+        version: "v3.3",
+        category: "performance",
+        desc: "Tối ưu đa nền tảng, cân bằng hiệu năng & pin, cải thiện phản hồi hệ thống."
+    },
+    {
+        name: "VOID TOUCH OPTIMIZER",
+        author: "@VOID_ADB",
+        version: "v4.8.0",
+        category: "touch",
+        desc: "Giảm độ trễ chạm, tăng độ nhạy, phù hợp chơi game bắn súng, chiến thuật."
+    },
+    {
+        name: "ShinzuFuries | Performance AI",
+        author: "@Mastermodsengine",
+        version: "vV.1.0.0",
+        category: "performance",
+        desc: "Tự động điều chỉnh hiệu năng theo ứng dụng đang dùng bằng trí tuệ nhân tạo."
+    },
+    {
+        name: "VOID NET",
+        author: "@VOID_ADB",
+        version: "v1.2.0",
+        category: "system",
+        desc: "Ổn định kết nối mạng, giảm ping, giảm rung giật khi chơi game online."
+    },
+    {
+        name: "Unlock 120-144 FPS",
+        author: "@TosikV02",
+        version: "v1",
+        category: "game",
+        desc: "Mở khóa tốc độ khung hình cao cho các game tương thích, hiển thị mượt mà hơn."
+    },
+    {
+        name: "VOID BATTERY",
+        author: "@VOID_ADB",
+        version: "v3.0.6",
+        category: "system",
+        desc: "Tối ưu chu trình sạc, giảm tiêu thụ nền, kéo dài thời gian sử dụng pin."
+    },
+    {
+        name: "Abandon Engine",
+        author: "@@dcx4012",
+        version: "vFinal",
+        category: "performance",
+        desc: "Động cơ tối ưu lõi CPU/GPU, tăng tốc xử lý tác vụ nặng."
+    },
+    {
+        name: "Bnoop Boost | BBoost",
+        author: "@@Brains82",
+        version: "vFinal",
+        category: "game",
+        desc: "Tăng ưu tiên tài nguyên cho game, giảm hiện tượng giật khung hình đột ngột."
+    },
+    {
+        name: "AxVision AxManager Plugin",
+        author: "@@ReiiEja",
+        version: "v1045",
+        category: "system",
+        desc: "Giao diện & tiện ích mở rộng dành riêng cho ứng dụng AxManager."
+    },
+    {
+        name: "ATLASX AETHER",
+        author: "@ATLASX",
+        version: "v8.1",
+        category: "performance",
+        desc: "Tinh chỉnh hệ thống tệp, I/O, nâng cao tốc độ đọc ghi dữ liệu."
+    }
+];
+
+// BIẾN TOÀN CỤ
+const grid = document.getElementById("modulesGrid");
+const searchInput = document.getElementById("searchInput");
+const filterBtns = document.querySelectorAll(".filter-btn");
+let currentFilter = "all";
+
+// TẠO THẺ MODULE
+function renderModules(list) {
+    grid.innerHTML = "";
+    if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>Không tìm thấy module phù hợp 😕</h3><p>Thử từ khóa hoặc danh mục khác nhé</p></div>`;
+        return;
+    }
+
+    list.forEach(mod => {
+        const card = document.createElement("div");
+        card.className = "module-card";
+        card.dataset.category = mod.category;
+        card.innerHTML = `
+            <div class="card-header">
+                <div class="module-logo">${mod.name.substring(0,2)}</div>
+                <div class="module-info">
+                    <h3>${mod.name}</h3>
+                    <span class="module-author">Tác giả: ${mod.author}</span>
+                </div>
+            </div>
+            <p class="module-desc">${mod.desc}</p>
+            <div class="card-footer">
+                <span class="version-tag">${mod.version}</span>
+                <a href="#" class="download-btn" onclick="alert('Đang cập nhật link tải!'); return false;">Tải về</a>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// LỌC & TÌM KIẾM
+function filterAndSearch() {
+    const keyword = searchInput.value.toLowerCase().trim();
+    let filtered = modulesData;
+
+    // Lọc theo danh mục
+    if (currentFilter !== "all") {
+        filtered = filtered.filter(m => m.category === currentFilter);
+    }
+
+    // Lọc theo từ khóa
+    if (keyword) {
+        filtered = filtered.filter(m => 
+            m.name.toLowerCase().includes(keyword) ||
+            m.author.toLowerCase().includes(keyword) ||
+            m.desc.toLowerCase().includes(keyword)
+        );
+    }
+
+    renderModules(filtered);
+}
+
+// SỰ KIỆN
+searchInput.addEventListener("input", filterAndSearch);
+
+filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        filterAndSearch();
+    });
+});
+
+// KHỞI TẠO LẦN ĐẦU
+renderModules(modulesData);
+</script>
+</body>
+  </html>
+  
